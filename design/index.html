@@ -1,1 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#126da1">
+  <meta name="description" content="Авторские туры и индивидуальные экскурсии по Кантабрии, Стране Басков и северу Испании.">
+  <title>Кантабрия — откройте другую Испанию</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/kantabria_hero.webp">
+  <style>
+    /* Shared layout tokens */
+    :root {
+      --font-body: Manrope, Arial, sans-serif;
+      --font-display: Prata, Georgia, serif;
+      --ink: #123d53;
+      --white: #fff;
+      --sky: #126da1;
+      --gutter: clamp(24px, 5vw, 96px);
+      --container: 1600px;
+      --header-height: 100px;
+      --radius: 12px;
+    }
 
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-body); color: var(--ink); background: #f5f8f8; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #f8d77f; outline-offset: 4px; }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    .skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 18px; background: white; color: var(--ink); border-radius: 8px; transform: translateY(-160%); }
+    .skip-link:focus { transform: none; }
+
+    /* SITE HEADER — reusable on every page, independent of the hero.
+       Remove the overlay modifier on ordinary pages. */
+    .site-header { position: relative; z-index: 10; color: white; background: var(--sky); }
+    .site-header--overlay { position: absolute; inset: 0 0 auto; background: transparent; }
+    .site-header__inner { min-height: var(--header-height); display: flex; align-items: center; gap: 12px; }
+    .site-header__brand, .site-header__nav, .site-header__contact, .site-header__toggle {
+      background: rgba(255,255,255,.13);
+      border-radius: var(--radius);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .site-header__brand { display: inline-flex; align-items: center; gap: 10px; padding: 0 22px; min-height: 54px; flex: none; font-family: var(--font-display); font-size: 19px; letter-spacing: -.055em; }
+    .brand-mark { width: 30px; height: 23px; position: relative; display: inline-block; flex: none; }
+    .brand-mark::before, .brand-mark::after { content: ""; position: absolute; inset: 0; background: currentColor; clip-path: polygon(0 63%, 31% 15%, 50% 43%, 67% 5%, 100% 63%, 100% 72%, 67% 19%, 50% 58%, 31% 29%, 0 74%); }
+    .brand-mark::after { clip-path: polygon(0 82%, 25% 72%, 50% 86%, 75% 72%, 100% 82%, 100% 90%, 75% 80%, 50% 94%, 25% 80%, 0 90%); }
+    .site-header__nav { display: flex; align-items: center; gap: 2px; padding: 5px; }
+    .site-header__nav a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .site-header__nav a:hover, .site-header__nav a:focus-visible { background: rgba(255,255,255,.14); }
+    .site-header__contact { margin-left: auto; min-height: 54px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .2s; }
+    .site-header__contact:hover { background: rgba(255,255,255,.24); }
+    .site-header__toggle { display: none; border: 0; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding: 12px; }
+    .menu-icon { position: relative; display: block; width: 22px; height: 14px; }
+    .menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; border-radius: 2px; transition: transform .2s, top .2s; top: 3px; }
+    .menu-icon::after { top: 11px; }
+    .site-header__toggle[aria-expanded="true"] .menu-icon::before { top: 7px; transform: rotate(45deg); }
+    .site-header__toggle[aria-expanded="true"] .menu-icon::after { top: 7px; transform: rotate(-45deg); }
+
+    /* HOME HERO — independent section, its own image and category links */
+    .home-hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      min-height: max(740px, 100vh);
+      min-height: max(740px, 100svh);
+      overflow: hidden;
+      color: white;
+      background: linear-gradient(115deg, #0e619c, #1d8995);
+    }
+    .home-hero__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; z-index: -2; }
+    .home-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(6,42,79,.24), rgba(7,48,81,.16) 35%, transparent 62%); }
+    .home-hero__content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 90px);
+      padding-top: calc(var(--header-height) + clamp(38px, 9vh, 105px));
+      padding-bottom: 48px;
+    }
+    .home-hero__eyebrow { margin: 0 0 20px; font-size: clamp(13px, 1.18vw, 17px); font-weight: 500; color: #f2f8fc; }
+    .home-hero__title { margin: 0; font: 400 clamp(42px, 4.65vw, 78px)/1.14 var(--font-display); letter-spacing: -.065em; text-wrap: balance; }
+    .home-hero__title-line { display: block; }
+    .home-hero__description { margin: 0; max-width: 29ch; font-size: clamp(17px, 1.55vw, 24px); line-height: 1.48; letter-spacing: -.025em; color: #f4f9fc; font-weight: 500; }
+    .home-hero__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin-top: 26px; }
+    .home-hero__button { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border-radius: var(--radius); background: #fff; color: #153f55; font-size: 16px; font-weight: 700; transition: background .2s, transform .2s; }
+    .home-hero__button:hover { background: #e7f2f4; transform: translateY(-2px); }
+    .home-hero__secondary { font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: rgba(255,255,255,.55); padding-block: 12px; }
+    .home-hero__secondary:hover { text-decoration-color: white; }
+    .home-hero__categories { margin-top: auto; background: rgba(239,248,249,.79); color: #183e52; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+    .home-hero__category-list { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-block: 12px; }
+    .home-hero__category-list li { display: flex; min-width: 0; }
+    .home-hero__category-list a { display: flex; width: 100%; justify-content: center; align-items: center; gap: 10px; min-height: 58px; padding: 10px 6px; text-align: center; border-radius: 10px; font-size: clamp(13px, 1.2vw, 17px); font-weight: 700; transition: background .2s; }
+    .home-hero__category-list a:hover { background: rgba(255,255,255,.65); }
+
+    @media (max-width: 1050px) {
+      .site-header__nav a { padding-inline: 10px; font-size: 13px; }
+      .site-header__brand { padding-inline: 15px; }
+      .site-header__contact { padding-inline: 16px; }
+    }
+    @media (max-width: 850px) {
+      :root { --header-height: 80px; --gutter: clamp(20px, 5vw, 40px); }
+      .site-header__inner { flex-wrap: wrap; padding-block: 12px; }
+      .site-header__brand { min-height: 48px; padding-inline: 14px; font-size: 18px; }
+      .site-header__contact { min-height: 48px; padding-inline: 14px; }
+      .site-header__nav { order: 4; width: 100%; flex-direction: column; align-items: stretch; background: #165b79; padding: 8px; }
+      .site-header__nav a { min-height: 48px; padding-inline: 16px; font-size: 15px; }
+      .js .site-header__inner { flex-wrap: nowrap; }
+      .js .site-header__toggle { display: inline-flex; flex: none; }
+      .js .site-header__nav { position: absolute; top: calc(var(--header-height) - 5px); left: var(--gutter); right: var(--gutter); width: auto; box-shadow: 0 12px 32px rgba(4,36,55,.15); }
+      .js .site-header__nav:not([data-open]) { display: none; }
+      html:not(.js) .site-header--overlay { position: relative; background: var(--sky); }
+      html:not(.js) .site-header--overlay + main .home-hero__content { padding-top: 35px; }
+      .home-hero { min-height: max(750px, 100svh); background: linear-gradient(118deg, #0e5f98, #14788c); }
+      .home-hero__content { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 22px; padding-top: calc(var(--header-height) + 32px); padding-bottom: clamp(260px, 40vw, 365px); }
+      .home-hero__title { font-size: clamp(42px, 7.4vw, 67px); max-width: 11em; }
+      .home-hero__eyebrow { font-size: 14px; margin-bottom: 16px; max-width: 34ch; }
+      .home-hero__description { font-size: 18px; max-width: 34ch; }
+      .home-hero__actions { margin-top: 20px; }
+      .home-hero__image { inset: auto 0 0; height: clamp(420px, 59%, 650px); object-position: 60% bottom; mask-image: linear-gradient(to bottom, transparent, #000 23%); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 23%); }
+      .home-hero::before { background: linear-gradient(to bottom, rgba(5,40,70,.13), transparent 56%); }
+      .home-hero__category-list { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-block: 7px; }
+      .home-hero__category-list a { min-height: 48px; font-size: 13px; }
+    }
+    @media (max-width: 520px) {
+      :root { --header-height: 74px; }
+      .site-header__inner { gap: 8px; }
+      .site-header__brand { gap: 7px; padding-inline: 11px; font-size: 16px; }
+      .brand-mark { width: 25px; }
+      .site-header__contact { font-size: 12px; padding-inline: 12px; }
+      .home-hero { min-height: max(760px, 100svh); }
+      .home-hero__content { gap: 20px; padding-top: calc(var(--header-height) + 28px); padding-bottom: 275px; }
+      .home-hero__title { font-size: clamp(33px, 10.1vw, 51px); letter-spacing: -.06em; line-height: 1.18; text-wrap: initial; }
+      .home-hero__title-line { display: inline; }
+      .home-hero__eyebrow { font-size: 12px; margin-bottom: 14px; }
+      .home-hero__description { font-size: 16px; max-width: 31ch; }
+      .home-hero__actions { gap: 4px 16px; margin-top: 18px; }
+      .home-hero__button { min-height: 49px; padding-inline: 20px; font-size: 14px; }
+      .home-hero__secondary { font-size: 12px; }
+      .home-hero__image { height: 440px; object-position: 58% bottom; }
+      .home-hero__categories { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .home-hero__category-list { display: flex; overflow-x: auto; scrollbar-width: none; gap: 4px; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
+      .home-hero__category-list::-webkit-scrollbar { display: none; }
+      .home-hero__category-list li { flex: 0 0 auto; scroll-snap-align: start; }
+      .home-hero__category-list a { padding-inline: 13px; white-space: nowrap; background: rgba(255,255,255,.32); }
+    }
+    @media (max-width: 350px) {
+      .site-header__brand { padding-inline: 9px; font-size: 15px; }
+      .site-header__contact { padding-inline: 10px; }
+      .site-header__inner { gap: 6px; }
+      .home-hero__actions { column-gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <!-- Global layout: site-header. This block can be moved into a shared template. -->
+  <header class="site-header site-header--overlay">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="./index.html" aria-label="Kantabria.ru — главная">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Kantabria.ru
+      </a>
+      <nav class="site-header__nav" id="site-navigation" aria-label="Основная навигация">
+        <a href="https://kantabria.ru/tours">Туры</a>
+        <a href="https://kantabria.ru/exkurs">Экскурсии</a>
+        <a href="https://kantabria.ru/gastronomiya">Гастрономия</a>
+        <a href="https://kantabria.ru/aktivnyy-otdyh">Активный отдых</a>
+        <a href="https://kantabria.ru/node">Статьи</a>
+        <a href="https://kantabria.ru/kontakty">Контакты</a>
+      </nav>
+      <a class="site-header__contact" href="https://kantabria.ru/kontakty">Связаться</a>
+      <button class="site-header__toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Открыть меню">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Homepage content: independent of the global navigation -->
+  <main id="main">
+    <section class="home-hero" aria-labelledby="hero-title">
+      <img class="home-hero__image" src="img/kantabria_hero.webp" alt="" fetchpriority="high" decoding="async">
+      <div class="container home-hero__content">
+        <div>
+          <p class="home-hero__eyebrow">Авторские туры по Кантабрии и северу Испании</p>
+          <h1 class="home-hero__title" id="hero-title">Откройте другую <span class="home-hero__title-line">Испанию.</span></h1>
+        </div>
+        <div>
+          <p class="home-hero__description">Океан, горы, гастрономия и тихие маршруты вдали от туристической суеты.</p>
+          <div class="home-hero__actions">
+            <a class="home-hero__button" href="https://kantabria.ru/tours">Выбрать тур <span aria-hidden="true">&nbsp;↗</span></a>
+            <a class="home-hero__secondary" href="https://kantabria.ru/kontakty">Индивидуальный маршрут</a>
+          </div>
+        </div>
+      </div>
+      <div class="home-hero__categories">
+        <ul class="container home-hero__category-list" aria-label="Направления путешествий">
+          <li><a href="https://kantabria.ru/tours">Готовые туры</a></li>
+          <li><a href="https://kantabria.ru/exkurs">Экскурсии</a></li>
+          <li><a href="https://kantabria.ru/gastronomiya">Гастрономия</a></li>
+          <li><a href="https://kantabria.ru/aktivnyy-otdyh">Активный отдых</a></li>
+          <li><a href="https://kantabria.ru/strana-baskov">Страна Басков</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global layout script: mobile navigation only. No hero dependency. -->
+  <script>
+    (() => {
+      const header = document.querySelector('.site-header');
+      const toggle = header.querySelector('.site-header__toggle');
+      const nav = header.querySelector('.site-header__nav');
+      const mobile = window.matchMedia('(max-width: 850px)');
+      const setOpen = (open, restoreFocus = false) => {
+        nav.toggleAttribute('data-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        if (restoreFocus) toggle.focus();
+      };
+      toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+      document.addEventListener('click', event => {
+        if (nav.hasAttribute('data-open') && !header.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && nav.hasAttribute('data-open')) setOpen(false, true);
+      });
+      mobile.addEventListener('change', () => setOpen(false));
+    })();
+  </script>
+</body>
+</html>
