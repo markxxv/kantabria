@@ -102,7 +102,7 @@
       .site-header__brand { padding-inline: 15px; }
       .site-header__contact { padding-inline: 16px; }
     }
-    @media (max-width: 850px) {
+    @media (max-width: 1000px) {
       :root { --header-height: 80px; --gutter: clamp(20px, 5vw, 40px); }
       .site-header__inner { flex-wrap: wrap; padding-block: 12px; }
       .site-header__brand { min-height: 48px; padding-inline: 14px; font-size: 18px; }
@@ -150,7 +150,8 @@
     }
     @media (max-width: 350px) {
       .site-header__brand { padding-inline: 9px; font-size: 15px; }
-      .site-header__contact { padding-inline: 10px; }
+      .site-header__contact { display: none; }
+      .site-header__toggle { margin-left: auto; }
       .site-header__inner { gap: 6px; }
       .home-hero__actions { column-gap: 12px; }
     }
@@ -220,15 +221,22 @@
       const header = document.querySelector('.site-header');
       const toggle = header.querySelector('.site-header__toggle');
       const nav = header.querySelector('.site-header__nav');
-      const mobile = window.matchMedia('(max-width: 850px)');
+      const mobile = window.matchMedia('(max-width: 1000px)');
       const setOpen = (open, restoreFocus = false) => {
         nav.toggleAttribute('data-open', open);
         toggle.setAttribute('aria-expanded', String(open));
         toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
         if (restoreFocus) toggle.focus();
       };
-      toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+      toggle.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        setOpen(open);
+        if (open) nav.querySelector('a').focus();
+      });
       nav.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+      header.addEventListener('focusout', event => {
+        if (nav.hasAttribute('data-open') && event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
+      });
       document.addEventListener('click', event => {
         if (nav.hasAttribute('data-open') && !header.contains(event.target)) setOpen(false);
       });
